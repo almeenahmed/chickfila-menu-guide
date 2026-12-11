@@ -4,7 +4,8 @@ import { createReadStream } from 'node:fs';
 import { resolve, sep, extname } from 'node:path';
 
 const directory = resolve('dist');
-const basePath = new URL(process.env.SITE_URL || 'http://localhost/').pathname.replace(/\/$/, '');
+const siteUrl = new URL(process.env.SITE_URL || 'http://localhost/');
+const basePath = (process.env.SITE_BASE_PATH ?? siteUrl.pathname).replace(/\/$/, '');
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.webp': 'image/webp', '.png': 'image/png',

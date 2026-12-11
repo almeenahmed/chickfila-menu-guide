@@ -6,12 +6,18 @@ import { absolute, escape } from '../src/layout.mjs';
 import { comparisonCSV, editorialPages, renderEditorial } from '../src/pages.mjs';
 import { heroPhoto, photos } from '../src/photos.mjs';
 
+const productionOrigin = 'https://chickfilamenuguide.com';
 const stagingOrigin = 'https://chickfila-menu-guide.axialcream4.chatgpt.site';
-const url = new URL(process.env.SITE_URL || stagingOrigin);
-const basePath = url.pathname.replace(/\/$/, '');
-if (url.protocol !== 'https:' || !/^(?:\/[a-z0-9._-]+)*$/i.test(basePath) || url.search || url.hash ||
+const url = new URL(process.env.SITE_URL || productionOrigin);
+const canonicalPath = url.pathname.replace(/\/$/, '');
+const basePath = (process.env.SITE_BASE_PATH ?? url.pathname).replace(/\/$/, '');
+const sitePathPattern = /^(?:\/[a-z0-9._-]+)*$/i;
+if (url.protocol !== 'https:' || !sitePathPattern.test(canonicalPath) || url.search || url.hash ||
     url.username || url.password || /[<>&"']/.test(url.origin)) {
   throw new Error('SITE_URL must be an HTTPS site address with an optional project path.');
+}
+if (!sitePathPattern.test(basePath)) {
+  throw new Error('SITE_BASE_PATH must be empty or a path starting with a slash.');
 }
 
 function optionalSetting(name, pattern) {
@@ -22,17 +28,15 @@ function optionalSetting(name, pattern) {
 
 const site = {
   origin: url.origin,
+  canonicalPath,
   basePath,
   indexable: url.origin !== stagingOrigin && process.env.SITE_NOINDEX !== 'true',
-  contactEmail: optionalSetting('SITE_CONTACT_EMAIL', /^[a-z0-9.!#$%&'*+/=?^_{}|~-]+@[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/i),
+  contactEmail: optionalSetting('SITE_CONTACT_EMAIL', /^[a-z0-9.!#$%&'*+/=?^_{}|~-]+@[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/i)
+    ?? 'menuguidesupport@gmail.com',
   searchToken: optionalSetting('GOOGLE_SITE_VERIFICATION', /^[A-Za-z0-9_-]{10,256}$/),
   publisherId: optionalSetting('ADSENSE_PUBLISHER_ID', /^pub-\d{16}$/),
   photos,
 };
-
-if (site.indexable && !site.contactEmail) {
-  console.warn('SITE_CONTACT_EMAIL is unset. The Contact page shows the publisher contact as pending.');
-}
 
 const target = 'dist';
 const foodSource = 'public/licensed-food';

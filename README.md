@@ -14,21 +14,22 @@ Open http://127.0.0.1:4321/. Run the build again after editing the source, then 
 
 Set the repository's Pages publishing source to GitHub Actions. The workflow builds and publishes the site on pushes to `main` and can also run manually from the Actions tab.
 
-The workflow uses the site's GitHub Pages URL, including the repository path, for links, assets and canonical URLs. The GitHub Pages copy includes `noindex` as a preview.
+The workflow uses the GitHub Pages repository path for navigation and assets. The preview uses the production domain for canonical URLs and includes `noindex`.
 
 ## Public launch and search
 
-Set the following variables in the terminal or your hosting build environment before building for production.
+The production build defaults to `https://chickfilamenuguide.com` and `menuguidesupport@gmail.com`. Set these variables in the terminal or hosting environment to override the defaults or configure verification.
 
 | Variable | Value |
 | --- | --- |
-| SITE_URL | The public HTTPS site address, including its project path when it is hosted in a subdirectory. It sets canonical links, social previews, structured data and the sitemap. |
+| SITE_URL | The canonical HTTPS site address and optional project path. It sets canonical links, social previews, structured data and the sitemap. |
+| SITE_BASE_PATH | Optional path prefix for links and assets, such as `/chickfila-menu-guide`. The default is the path in SITE_URL. |
 | SITE_NOINDEX | Set to `true` to keep a preview build out of search results. |
 | SITE_CONTACT_EMAIL | The public inbox readers should use for corrections and publisher inquiries. |
 | GOOGLE_SITE_VERIFICATION | The content value from a Search Console HTML verification tag, if using URL-prefix verification. For a Domain property, use the DNS verification record from Search Console. |
 | ADSENSE_PUBLISHER_ID | The eligible publisher account's public ID in the form pub- followed by 16 digits. It generates the AdSense verification meta tag and ads.txt. |
 
-The default build uses the private staging origin and includes a noindex directive. An explicit public site address enables indexing and advertises the sitemap in robots.txt when SITE_NOINDEX is omitted. Set the public inbox before launch. The preview Contact page shows its setup status when the inbox is unset.
+The production build generates indexable pages and lists the sitemap in robots.txt. SITE_NOINDEX enables noindex for preview builds when set to `true`.
 
 On the public host, check the homepage, Privacy Policy, Contact page and sitemap in a signed-out browser. Verify the public domain in Search Console and submit /sitemap.xml. URL Inspection can check the homepage and /price-comparison/ when the public deployment is reachable.
 
@@ -42,7 +43,7 @@ On the public host, check the homepage, Privacy Policy, Contact page and sitemap
 - [x] Structured data covers menu items, breadcrumbs and the two articles. The sitemap includes the payment guide and each main page.
 - [x] Internal links and anchors resolve, and the tables and infographics fit mobile and desktop widths.
 - [x] Homepage filters support item search, category and published-price availability. The full HTML menu is available before filter interaction.
-- [ ] Publish to the final HTTPS domain and configure the public contact inbox. Private staging uses noindex.
+- [ ] Publish the production build to the final HTTPS domain.
 - [ ] On the final domain, verify that each canonical page returns HTTP 200 without sign-in and uses the public canonical and index directive.
 
 ### Off-page and indexing

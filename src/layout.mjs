@@ -9,7 +9,7 @@ export const escape = (value) => String(value).replace(/[&<>"']/g, (character) =
 export const link = (url, label, classes = '') =>
   '<a href="' + escape(url) + '"' + (classes ? ' class="' + classes + '"' : '') + '>' + escape(label) + '</a>';
 
-export const absolute = (site, pathname) => new URL(site.basePath + pathname, site.origin).href;
+export const absolute = (site, pathname) => new URL(site.canonicalPath + pathname, site.origin).href;
 
 export function header(restaurant) {
   return '<header class="site-header"><div class="shell flex flex-wrap items-center justify-between gap-x-6">' +
