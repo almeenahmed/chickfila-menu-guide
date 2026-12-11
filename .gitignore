@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.npm-cache/
+.reference.html
+.official-menu.html
+.work/
+outputs/
+.env
+.env.*
